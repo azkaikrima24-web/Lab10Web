@@ -471,3 +471,25 @@ Penggabungan kedua praktikum menghasilkan aplikasi PHP yang lebih terstruktur, m
 ![roleadmin](image-8.png)
 
 ![masihdilogin](image-9.png)
+
+praktikum 11
+
+![alt text](assets/ss11/image.png)
+
+![alt text](assets/ss11/image-1.png)
+
+![alt text](assets/ss11/image-2.png)
+
+![alt text](assets/ss11/image-3.png)
+
+![alt text](assets/ss11/image-4.png)
+
+![alt text](assets/ss11/image-5.png)
+
+![alt text](assets/ss11/image-6.png)
+
+![alt text](assets/ss11/image-7.png)
+
+![alt text](assets/ss11/image-8.png)
+
+![alt text](assets/ss11/image-9.png)
