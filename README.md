@@ -1,48 +1,64 @@
-# Praktikum PHP Object Oriented Programming (OOP)
+# LAB10_PHP_OOP — Praktikum 10 dan Praktikum 11
 
-## 1. Deskripsi Praktikum
+## 1. Deskripsi Project
 
-Praktikum ini membahas penerapan konsep Object Oriented Programming (OOP) menggunakan bahasa pemrograman PHP. OOP merupakan paradigma pemrograman yang menggunakan class dan object untuk menyusun kode agar lebih terstruktur, mudah dikelola, dan dapat digunakan kembali.
+Project ini merupakan aplikasi web berbasis PHP dan MySQL yang dikembangkan melalui Praktikum 10 dan Praktikum 11.
 
-Pada praktikum ini dikembangkan aplikasi web berbasis PHP dan MySQL dengan beberapa modul pengelolaan data, yaitu Artikel, Produk, Kategori, dan Barang.
+Pada Praktikum 10, aplikasi dibangun menggunakan konsep Object-Oriented Programming (OOP), modularisasi, class library, koneksi database, operasi CRUD, serta sistem routing menggunakan front controller.
 
-Aplikasi menerapkan konsep OOP melalui penggunaan class, object, property, method, constructor, serta modularisasi program. Selain itu, aplikasi juga menggunakan operasi CRUD (Create, Read, Update, Delete) untuk mengelola data pada database.
+Pada Praktikum 11, aplikasi dikembangkan lebih lanjut dengan menambahkan fitur autentikasi dan manajemen session, meliputi registrasi, login, logout, dashboard, profil pengguna, serta pembatasan hak akses berdasarkan role.
+
+Aplikasi memiliki beberapa modul pengelolaan data, yaitu Artikel, Produk, Kategori, dan Barang.
 
 ## 2. Tujuan Praktikum
 
-1. Memahami konsep dasar Object Oriented Programming pada PHP.
-2. Memahami penggunaan class, object, property, dan method.
-3. Memahami penggunaan constructor dalam PHP.
-4. Menerapkan modularisasi pada aplikasi PHP.
-5. Menghubungkan aplikasi PHP dengan database MySQL.
-6. Mengimplementasikan operasi CRUD menggunakan konsep OOP.
-7. Memahami penggunaan prepared statements untuk mencegah SQL Injection.
-8. Mengembangkan aplikasi web yang lebih terstruktur dan mudah dipelihara.
+### Praktikum 10 — PHP OOP dan Framework Modular
+
+1. Memahami konsep class, object, property, method, dan constructor.
+2. Menerapkan konsep OOP dalam pemrograman PHP.
+3. Membuat class library Form dan Database.
+4. Menghubungkan aplikasi PHP dengan database MySQL.
+5. Menerapkan operasi CRUD menggunakan database.
+6. Memahami prepared statement untuk mengurangi risiko SQL Injection.
+7. Membuat struktur aplikasi secara modular.
+8. Menerapkan front controller, routing whitelist, dan URL rewrite.
+
+### Praktikum 11 — Autentikasi dan Manajemen Session
+
+1. Memahami konsep autentikasi dan otorisasi.
+2. Membuat fitur registrasi dan login pengguna.
+3. Mengamankan password menggunakan `password_hash()`.
+4. Memverifikasi password menggunakan `password_verify()`.
+5. Mengelola session pengguna.
+6. Membuat dashboard dan profil pengguna.
+7. Membatasi akses halaman berdasarkan status login.
+8. Menerapkan pembatasan akses berdasarkan role pengguna.
 
 ## 3. Teknologi dan Perangkat Lunak
 
-| No. | Teknologi / Software | Keterangan |
-|---|---|---|
-| 1 | PHP | Bahasa pemrograman server-side |
-| 2 | MySQL | Sistem manajemen database |
-| 3 | XAMPP | Menyediakan Apache dan MySQL |
-| 4 | Apache | Web server untuk menjalankan PHP |
-| 5 | Visual Studio Code | Editor kode program |
-| 6 | HTML | Membuat struktur halaman web |
-| 7 | CSS | Mengatur tampilan halaman web |
-| 8 | phpMyAdmin | Mengelola database MySQL |
+| Teknologi | Keterangan |
+|---|---|
+| PHP | Bahasa pemrograman server-side |
+| MySQL | Sistem manajemen database |
+| XAMPP | Menyediakan Apache dan MySQL |
+| Apache | Web server |
+| Visual Studio Code | Editor kode program |
+| HTML | Struktur halaman web |
+| CSS | Pengaturan tampilan |
+| phpMyAdmin | Pengelolaan database |
 
-## 4. Struktur Folder dan File
+## 4. Struktur Folder Project
 
-Berikut struktur utama folder aplikasi:
+Struktur utama project setelah pengembangan Praktikum 10 dan 11:
 
 ```text
-lab10_php_oop/
+Lab10_php_oop/
 │
 ├── class/
+│   ├── Database.php
 │   ├── Form.php
-│   └── Database.php
-│   └── Produk.php
+│   ├── Produk.php
+│   └── Auth.php
 │
 ├── module/
 │   ├── artikel/
@@ -63,12 +79,25 @@ lab10_php_oop/
 │   │   ├── ubah.php
 │   │   └── hapus.php
 │   │
-│   └── barang/
-│       ├── index.php
-│       ├── tambah.php
-│       ├── ubah.php
-│       ├── hapus.php
-│       └── gambar/
+│   ├── barang/
+│   │   ├── index.php
+│   │   ├── tambah.php
+│   │   ├── ubah.php
+│   │   └── hapus.php
+│   │
+│   ├── auth/
+│   │   ├── register.php
+│   │   ├── login.php
+│   │   └── logout.php
+│   │
+│   ├── dashboard/
+│   │   └── index.php
+│   │
+│   ├── profile/
+│   │   └── index.php
+│   │
+│   └── admin/
+│       └── index.php
 │
 ├── template/
 │   ├── header.php
@@ -76,7 +105,6 @@ lab10_php_oop/
 │   └── footer.php
 │
 ├── assets/
-│
 ├── config.php
 ├── index.php
 ├── .htaccess
@@ -85,13 +113,13 @@ lab10_php_oop/
 
 Keterangan:
 
-- **class/**: Menyimpan class yang digunakan dalam aplikasi, yaitu Form dan Database.
-- **module/**: Menyimpan file untuk setiap modul aplikasi.
-- **template/**: Menyimpan bagian tampilan yang digunakan bersama, seperti header, sidebar, dan footer.
-- **assets/**: Menyimpan file pendukung tampilan aplikasi.
-- **config.php**: Menyimpan konfigurasi koneksi database.
-- **index.php**: Berfungsi sebagai halaman utama sekaligus router aplikasi.
-- **.htaccess**: Mengatur URL agar dapat menggunakan sistem routing.
+- `class/`: Menyimpan class yang digunakan dalam aplikasi.
+- `module/`: Menyimpan halaman berdasarkan fungsi masing-masing modul.
+- `template/`: Menyimpan bagian tampilan yang digunakan bersama.
+- `assets/`: Menyimpan file pendukung aplikasi.
+- `config.php`: Menyimpan konfigurasi koneksi database.
+- `index.php`: Berfungsi sebagai front controller dan pengatur routing.
+- `.htaccess`: Mengatur URL agar dapat diarahkan melalui front controller.
 
 ## 5. Konfigurasi Database
 
@@ -110,397 +138,336 @@ $config = [
 ?>
 ```
 
-Keterangan:
-- `host`: Alamat server database.
-- `username`: Username database MySQL.
-- `password`: Password database.
-- `db_name`: Nama database yang digunakan.
-
 Database dikelola menggunakan phpMyAdmin melalui XAMPP.
 
-Tabel yang digunakan dalam pengembangan aplikasi meliputi tabel `data_barang`, `artikel`, dan `kategori`, serta tabel pendukung sesuai kebutuhan modul Produk.
+Tabel yang digunakan dalam aplikasi meliputi:
 
-## 6. Penerapan Konsep Object Oriented Programming
+- `artikel`
+- `kategori`
+- `data_barang`
+- Tabel pendukung modul produk sesuai implementasi project.
+- `users`
 
-### A. Class
+### Struktur Tabel Users
 
-Class merupakan cetak biru atau rancangan untuk membuat object. Pada aplikasi ini terdapat class `Form` dan `Database`.
+Tabel `users` digunakan untuk menyimpan data akun pengguna.
 
-Contoh:
+| Kolom | Tipe Data | Keterangan |
+|---|---|---|
+| id | INT | Primary key dan auto increment |
+| nama | VARCHAR(100) | Nama pengguna |
+| email | VARCHAR(100) | Email pengguna dan bersifat unique |
+| password_hash | VARCHAR(255) | Password yang telah di-hash |
+| role | VARCHAR(20) | Hak akses pengguna, default user |
 
-```php
-class Form
-{
-    private $fields = [];
-    private $action;
-    private $submit;
-}
+Pembuatan tabel:
+
+```sql
+CREATE TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nama VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL,
+    role VARCHAR(20) NOT NULL DEFAULT 'user'
+);
 ```
 
-Class Form digunakan untuk mengelola pembuatan form secara dinamis.
+## 6. Implementasi Praktikum 10 — OOP dan Modularisasi
 
-### B. Object
+### A. Konsep Object-Oriented Programming
 
-Object merupakan hasil instansiasi dari sebuah class.
+OOP merupakan paradigma pemrograman yang menggunakan class dan object untuk menyusun program agar lebih terstruktur dan dapat digunakan kembali.
 
-Contoh:
+Konsep OOP yang diterapkan:
 
-```php
-$form = new Form("simpan.php", "Simpan Data");
-```
+1. **Class:** Cetak biru untuk membuat object.
+2. **Object:** Hasil instansiasi dari class.
+3. **Property:** Variabel yang berada di dalam class.
+4. **Method:** Fungsi yang berada di dalam class.
+5. **Constructor:** Method khusus yang dijalankan ketika object dibuat.
+6. **Encapsulation:** Membatasi akses langsung terhadap data di dalam class.
 
-Kode tersebut membuat object `$form` dari class `Form`.
+### B. Class Form
 
-### C. Property
+File `class/Form.php` digunakan untuk membuat form secara dinamis.
 
-Property merupakan variabel yang berada di dalam class dan digunakan untuk menyimpan data atau nilai.
+Class ini mendukung pembuatan elemen input seperti text, textarea, select, radio, checkbox, password, dan date sesuai implementasi class.
 
-Contoh:
-
-```php
-private $fields = [];
-private $action;
-private $submit;
-```
-
-### D. Method
-
-Method merupakan fungsi yang berada di dalam class dan digunakan untuk menjalankan suatu proses.
-
-Contoh:
-
-```php
-public function addField($name, $label, $type = "text", $options = [])
-{
-    // Menambahkan field pada form
-}
-```
-
-### E. Constructor
-
-Constructor merupakan method khusus yang otomatis dijalankan ketika object dibuat.
-
-Contoh:
-
-```php
-public function __construct($action = "", $submit = "Submit Form")
-{
-    $this->action = $action;
-    $this->submit = $submit;
-}
-```
-
-Constructor digunakan untuk memberikan nilai awal pada object.
-
-### F. Encapsulation
-
-Encapsulation merupakan konsep untuk membatasi akses langsung terhadap property atau data di dalam class.
-
-Contohnya penggunaan `private` pada property class Form dan penggunaan method `public` untuk mengakses fungsinya.
-
-### G. Modularisasi
-
-Modularisasi dilakukan dengan memisahkan kode program ke dalam beberapa file berdasarkan fungsi masing-masing.
-
-Contohnya:
-
-```php
-require_once __DIR__ . '/../../class/Database.php';
-```
-
-Kode tersebut digunakan untuk memanggil class Database agar dapat digunakan pada file modul.
-
-## 7. Implementasi Class Form.php
-
-File `Form.php` digunakan untuk membuat form secara dinamis sehingga pembuatan elemen input tidak perlu ditulis berulang kali.
-
-Class Form memiliki beberapa fungsi, antara lain:
+Beberapa fungsi yang digunakan antara lain:
 
 - `__construct()` untuk mengatur action dan tombol submit.
-- `addField()` untuk menambahkan elemen form.
+- `addField()` untuk menambahkan field.
 - `displayForm()` untuk menampilkan form.
-- Mendukung beberapa jenis input seperti text, hidden, dan file.
-- Mendukung pengaturan enctype untuk proses upload file.
 
-Dengan adanya class Form, pembuatan form pada aplikasi menjadi lebih terstruktur dan dapat digunakan kembali.
-
-## 8. Implementasi Class Database.php
-
-File `Database.php` digunakan untuk mengelola koneksi dan operasi database.
-
-Class Database memiliki beberapa fungsi, antara lain:
-
-- Menghubungkan aplikasi dengan database MySQL.
-- Menjalankan query database.
-- Menambahkan data.
-- Menampilkan data.
-- Mengubah data.
-- Menghapus data.
-- Mengambil data berdasarkan ID.
-
-Contoh method:
+Contoh penggunaan:
 
 ```php
-public function getAllKategori()
-{
-    $result = $this->conn->query(
-        "SELECT * FROM kategori ORDER BY id DESC"
-    );
+require_once __DIR__ . '/class/Form.php';
 
-    return $result->fetch_all(MYSQLI_ASSOC);
-}
+$form = new Form('simpan.php', 'Simpan Data');
 ```
 
-Method tersebut digunakan untuk mengambil seluruh data kategori dari database.
+### C. Class Database
 
-## 9. Implementasi CRUD
+File `class/Database.php` digunakan untuk mengelola koneksi dan operasi database.
 
-CRUD merupakan singkatan dari Create, Read, Update, dan Delete. CRUD digunakan untuk melakukan pengelolaan data pada aplikasi.
+Class Database menangani proses pengambilan, penambahan, perubahan, dan penghapusan data.
 
-### A. Create (Tambah Data)
+Penggunaan prepared statement diterapkan pada query yang menggunakan input pengguna untuk membantu mengurangi risiko SQL Injection.
 
-Create digunakan untuk menambahkan data baru ke dalam database.
+### D. Modularisasi
 
-Contoh:
+Modularisasi dilakukan dengan memisahkan kode berdasarkan fungsi dan tanggung jawabnya.
+
+Contohnya, halaman artikel ditempatkan di `module/artikel/`, sedangkan halaman barang ditempatkan di `module/barang/`.
+
+Dengan struktur tersebut, kode lebih mudah dikelola dan dikembangkan.
+
+### E. CRUD
+
+CRUD merupakan singkatan dari:
+
+- **Create:** Menambahkan data.
+- **Read:** Menampilkan data.
+- **Update:** Mengubah data.
+- **Delete:** Menghapus data.
+
+Operasi CRUD diterapkan pada modul pengelolaan data seperti Artikel, Produk, Kategori, dan Barang.
+
+### F. Front Controller dan Routing
+
+File `index.php` berfungsi sebagai gerbang utama aplikasi. Setiap permintaan halaman diarahkan melalui front controller berdasarkan daftar route yang telah ditentukan.
+
+Routing whitelist digunakan untuk membatasi halaman yang dapat diakses sehingga alamat URL yang tidak terdaftar akan menampilkan halaman 404.
+
+File `.htaccess` membantu meneruskan URL ke `index.php` agar alamat halaman lebih sederhana.
+
+## 7. Implementasi Praktikum 11 — Autentikasi dan Manajemen Session
+
+### A. Class Auth
+
+File `class/Auth.php` digunakan untuk mengatur autentikasi dan hak akses pengguna.
+
+Method yang diterapkan:
+
+- `check()` untuk memeriksa apakah pengguna sudah login.
+- `user()` untuk mengambil data pengguna dari session.
+- `requireLogin()` untuk membatasi halaman bagi pengguna yang belum login.
+- `requireRole($role)` untuk membatasi halaman berdasarkan role.
+
+### B. Registrasi
+
+Halaman registrasi berada pada:
+
+`module/auth/register.php`
+
+Fitur registrasi meliputi:
+
+1. Mengisi nama, email, password, dan konfirmasi password.
+2. Memeriksa kolom wajib.
+3. Memvalidasi format email.
+4. Memeriksa panjang password minimal 8 karakter.
+5. Memeriksa kesesuaian konfirmasi password.
+6. Memeriksa apakah email sudah terdaftar.
+7. Menyimpan password dalam bentuk hash.
+
+Password diamankan menggunakan:
 
 ```php
-public function insertKategori($nama, $deskripsi)
-{
-    $stmt = $this->conn->prepare(
-        "INSERT INTO kategori (nama, deskripsi) VALUES (?, ?)"
-    );
-
-    $stmt->bind_param("ss", $nama, $deskripsi);
-
-    return $stmt->execute();
-}
+$passwordHash = password_hash($password, PASSWORD_DEFAULT);
 ```
 
-### B. Read (Menampilkan Data)
+Role pengguna saat registrasi publik secara otomatis ditetapkan sebagai `user`, sehingga pengguna tidak dapat memilih role admin melalui form registrasi.
 
-Read digunakan untuk mengambil dan menampilkan data dari database.
+### C. Login
 
-Contoh:
+Halaman login berada pada:
+
+`module/auth/login.php`
+
+Proses login dilakukan dengan mencari akun berdasarkan email, kemudian memeriksa password menggunakan:
 
 ```php
-public function getAllKategori()
-{
-    $result = $this->conn->query(
-        "SELECT * FROM kategori ORDER BY id DESC"
-    );
-
-    return $result->fetch_all(MYSQLI_ASSOC);
-}
+password_verify($password, $user["password_hash"]);
 ```
 
-### C. Update (Mengubah Data)
-
-Update digunakan untuk memperbarui data yang sudah tersimpan.
-
-Contoh:
+Jika email dan password benar, sistem membuat session pengguna dan memperbarui session ID menggunakan:
 
 ```php
-public function updateKategori($id, $nama, $deskripsi)
-{
-    $stmt = $this->conn->prepare(
-        "UPDATE kategori SET nama = ?, deskripsi = ? WHERE id = ?"
-    );
-
-    $stmt->bind_param("ssi", $nama, $deskripsi, $id);
-
-    return $stmt->execute();
-}
+session_regenerate_id(true);
 ```
 
-### D. Delete (Menghapus Data)
+Data pengguna yang disimpan dalam session meliputi ID, nama, email, dan role.
 
-Delete digunakan untuk menghapus data berdasarkan ID.
+### D. Dashboard
 
-Contoh:
+Halaman dashboard berada pada:
+
+`module/dashboard/index.php`
+
+Dashboard hanya dapat diakses oleh pengguna yang sudah login. Halaman ini menampilkan informasi akun pengguna, seperti ID, nama, email, dan role.
+
+### E. Profil Pengguna
+
+Halaman profil berada pada:
+
+`module/profile/index.php`
+
+Halaman ini menampilkan informasi nama, email, dan role pengguna yang sedang login.
+
+### F. Logout
+
+Halaman logout berada pada:
+
+`module/auth/logout.php`
+
+Proses logout dilakukan dengan menghapus data session, menghapus cookie session, menghancurkan session, kemudian mengarahkan pengguna kembali ke halaman login.
+
+### G. Hak Akses Admin
+
+Halaman admin berada pada:
+
+`module/admin/index.php`
+
+Halaman tersebut hanya dapat diakses oleh pengguna dengan role `admin`.
+
+Pemeriksaan hak akses dilakukan melalui:
 
 ```php
-public function deleteKategori($id)
-{
-    $stmt = $this->conn->prepare(
-        "DELETE FROM kategori WHERE id = ?"
-    );
-
-    $stmt->bind_param("i", $id);
-
-    return $stmt->execute();
-}
+Auth::requireRole('admin');
 ```
 
-## 10. Implementasi SQL Injection dan Pencegahannya
+Jika pengguna dengan role `user` mencoba membuka halaman admin, sistem akan menampilkan pesan 403 — pengguna tidak memiliki hak akses.
 
-### A. Pengertian SQL Injection
+## 8. Daftar Route Aplikasi
 
-SQL Injection merupakan salah satu jenis serangan keamanan pada aplikasi yang memanfaatkan input pengguna untuk memanipulasi perintah SQL.
-
-Serangan ini dapat terjadi apabila input pengguna langsung digabungkan ke dalam query SQL tanpa pengamanan yang tepat.
-
-### B. Risiko SQL Injection
-
-Beberapa risiko SQL Injection antara lain:
-
-1. Data pada database dapat diakses tanpa izin.
-2. Data dapat diubah atau dihapus oleh pihak yang tidak berwenang.
-3. Informasi penting dapat dicuri.
-4. Keamanan dan integritas database dapat terganggu.
-
-### C. Pencegahan SQL Injection
-
-Salah satu cara untuk mencegah SQL Injection adalah menggunakan Prepared Statements.
-
-Prepared Statements memisahkan perintah SQL dengan nilai input pengguna. Pada PHP MySQLi, prepared statements dapat menggunakan method:
-
-- `prepare()` untuk menyiapkan perintah SQL.
-- `bind_param()` untuk mengikat nilai input ke parameter query.
-- `execute()` untuk menjalankan query.
-
-### D. Contoh Penerapan
-
-Contoh penggunaan prepared statements pada proses penambahan data:
-
-```php
-$stmt = $this->conn->prepare(
-    "INSERT INTO kategori (nama, deskripsi) VALUES (?, ?)"
-);
-
-$stmt->bind_param("ss", $nama, $deskripsi);
-
-return $stmt->execute();
-```
-
-Contoh penggunaan prepared statements pada proses penghapusan data:
-
-```php
-$stmt = $this->conn->prepare(
-    "DELETE FROM kategori WHERE id = ?"
-);
-
-$stmt->bind_param("i", $id);
-
-return $stmt->execute();
-```
-
-Keterangan:
-- Tanda `?` digunakan sebagai placeholder.
-- `s` menunjukkan tipe data string.
-- `i` menunjukkan tipe data integer.
-- `bind_param()` menghubungkan variabel dengan placeholder.
-
-Dengan menerapkan prepared statements, input pengguna tidak langsung diperlakukan sebagai bagian dari perintah SQL sehingga risiko SQL Injection dapat dikurangi.
-
-## 11. Implementasi Routing
-
-Routing digunakan untuk mengatur halaman yang akan ditampilkan berdasarkan URL yang diakses pengguna.
-
-Pada aplikasi ini, proses routing dilakukan melalui file `index.php`.
-
-Contoh:
-
-```php
-$routes = [
-    'artikel' => ['index', 'tambah', 'ubah', 'hapus'],
-    'produk' => ['index', 'tambah', 'ubah', 'hapus'],
-    'kategori' => ['index', 'tambah', 'ubah', 'hapus'],
-    'barang' => ['index', 'tambah', 'ubah', 'hapus']
-];
-```
-
-Daftar route tersebut digunakan untuk membatasi halaman yang dapat diakses melalui aplikasi.
-
-File `.htaccess` membantu mengarahkan URL ke file utama aplikasi.
-
-## 12. Fitur Aplikasi
-
-Aplikasi memiliki beberapa modul utama:
-
-### A. Modul Artikel
-
-Digunakan untuk mengelola data artikel, seperti:
-- Menampilkan daftar artikel.
-- Menambahkan artikel.
-- Mengubah artikel.
-- Menghapus artikel.
-
-### B. Modul Produk
-
-Digunakan untuk mengelola data produk melalui operasi CRUD.
-
-### C. Modul Kategori
-
-Digunakan untuk mengelola kategori, meliputi:
-- Menampilkan daftar kategori.
-- Menambahkan nama kategori dan deskripsi.
-- Mengubah data kategori.
-- Menghapus kategori.
-
-### D. Modul Barang
-
-Digunakan untuk mengelola data barang, meliputi:
-- Menampilkan data barang.
-- Menambahkan barang.
-- Mengubah data barang.
-- Menghapus barang.
-- Mengunggah dan menampilkan gambar barang.
-
-## 13. Cara Menjalankan Aplikasi
-
-Berikut langkah-langkah menjalankan aplikasi:
-
-1. Pastikan XAMPP sudah terinstal pada komputer.
-2. Jalankan Apache dan MySQL melalui XAMPP Control Panel.
-3. Letakkan folder `lab10_php_oop` di dalam direktori `htdocs`.
-4. Buka phpMyAdmin melalui browser.
-5. Buat atau siapkan database dengan nama `latihan1`.
-6. Pastikan tabel-tabel yang dibutuhkan aplikasi sudah tersedia.
-7. Sesuaikan konfigurasi database pada file `config.php`.
-8. Buka browser.
-9. Akses alamat berikut:
-
-```text
-http://localhost/lab10_php_oop/
-```
-
-10. Aplikasi siap digunakan.
-
-## 14. Pengujian Aplikasi
-
-Pengujian dilakukan untuk memastikan setiap fitur aplikasi dapat berjalan dengan baik.
-
-| No. | Pengujian | Hasil yang Diharapkan |
+| Route | Fungsi | Hak Akses |
 |---|---|---|
-| 1 | Membuka halaman utama | ![alt text](image.png) |
-| 2 | Membuka modul Artikel | ![alt text](image-1.png) |
-| 3 | Menambahkan artikel | ![alt text](image-2.png) |
-| 4 | Mengubah artikel | ![alt text](image-3.png) |
-| 5 | Menghapus artikel | ![alt text](image-4.png) |
-| 6 | Membuka modul Produk | ![alt text](image-5.png) |
-| 7 | Membuka modul Kategori | ![alt text](image-6.png) |
-| 8 | Menambahkan kategori | ![alt text](image-7.png) |
-| 9 | Mengubah kategori | ![alt text](image-8.png) |
-| 10 | Menghapus kategori | ![alt text](image-9.png) |
-| 11 | Membuka modul Barang | ![alt text](image-10.png) |
-| 12 | Menambahkan barang | ![alt text](image-11.png) |
-| 13 | Mengubah barang | ![alt text](image-12.png) |
-| 14 | Menghapus barang | ![alt text](image-13.png) |
-| 15 | Halaman Error | ![alt text](image-14.png) |
+| `/artikel/index` | Daftar artikel | Login sesuai pengaturan route |
+| `/artikel/tambah` | Tambah artikel | Login |
+| `/artikel/ubah` | Ubah artikel | Login |
+| `/artikel/hapus` | Hapus artikel | Login |
+| `/produk/index` | Daftar produk | Login sesuai pengaturan route |
+| `/produk/tambah` | Tambah produk | Login |
+| `/produk/ubah` | Ubah produk | Login |
+| `/produk/hapus` | Hapus produk | Login |
+| `/kategori/index` | Daftar kategori | Login sesuai pengaturan route |
+| `/kategori/tambah` | Tambah kategori | Login |
+| `/kategori/ubah` | Ubah kategori | Login |
+| `/kategori/hapus` | Hapus kategori | Login |
+| `/barang/index` | Daftar barang | Login sesuai pengaturan route |
+| `/barang/tambah` | Tambah barang | Login |
+| `/barang/ubah` | Ubah barang | Login |
+| `/barang/hapus` | Hapus barang | Login |
+| `/auth/register` | Registrasi akun | Publik |
+| `/auth/login` | Login akun | Publik |
+| `/auth/logout` | Logout akun | Login |
+| `/dashboard/index` | Dashboard | Login |
+| `/profile/index` | Profil pengguna | Login |
+| `/admin/index` | Halaman admin | Admin |
 
-## 15. Kesimpulan
+Catatan: Halaman daftar CRUD mengikuti pengaturan route pada project, sedangkan halaman tambah, ubah, dan hapus dilindungi dengan pemeriksaan login.
 
-Berdasarkan praktikum yang telah dilakukan, dapat disimpulkan bahwa konsep Object Oriented Programming dapat diterapkan dalam pengembangan aplikasi web menggunakan PHP.
+## 9. Akun Pengujian
 
-Penggunaan class dan object membantu membuat kode program menjadi lebih terstruktur dan dapat digunakan kembali. Class Form mempermudah pembuatan form secara dinamis, sedangkan class Database membantu mengelola koneksi serta operasi terhadap database MySQL.
+Akun berikut digunakan untuk menguji pembatasan hak akses aplikasi.
 
-Penerapan CRUD memungkinkan pengguna melakukan pengelolaan data secara lengkap. Selain itu, penggunaan prepared statements menjadi salah satu langkah penting untuk meningkatkan keamanan aplikasi dari risiko SQL Injection.
+| Jenis Akun | Role | Keterangan |
+|---|---|---|
+| Akun pertama | admin | Menguji akses dashboard dan halaman admin |
+| Akun kedua | user | Menguji akses pengguna biasa dan pembatasan halaman admin |
 
-Melalui praktikum ini, pemahaman mengenai konsep OOP, modularisasi, pengelolaan database, routing, dan keamanan aplikasi web menjadi lebih baik.
+Password asli tidak dicantumkan dalam dokumentasi.
 
----
+## 10. Pengujian Aplikasi
 
-**Nama:** Siti Azka Ikrima
-**Program Studi:** Teknik Informatika  
-**Mata Kuliah:** Pemrograman Web  
-**Praktikum:** Lab10Web PHP Object Oriented Programming (OOP)
+Pengujian dilakukan untuk memastikan fitur Praktikum 10 dan Praktikum 11 berjalan sesuai fungsinya.
+
+| No. | Pengujian | Hasil |
+|---|---|---|
+| 1 | Menampilkan halaman CRUD | Berhasil |
+| 2 | Menambahkan data | Diuji melalui modul CRUD |
+| 3 | Mengubah dan menghapus data | Diuji melalui modul CRUD |
+| 4 | Mengakses route tidak dikenal | Menampilkan 404 |
+| 5 | Registrasi akun baru | Berhasil |
+| 6 | Registrasi menggunakan email yang sama | Ditolak |
+| 7 | Memeriksa password di database | Tersimpan dalam bentuk hash |
+| 8 | Login dengan password salah | Ditolak |
+| 9 | Login dengan data benar | Berhasil |
+| 10 | Membuka dashboard tanpa login | Dialihkan ke halaman login |
+| 11 | Refresh halaman dashboard | Session tetap aktif |
+| 12 | Logout | Kembali ke halaman login |
+| 13 | Mengakses halaman admin dengan akun user | Ditolak dengan 403 |
+| 14 | Mengakses halaman admin dengan akun admin | Berhasil |
+
+## 11. Kendala dan Solusi
+
+### 1. Tabel Users Belum Tersedia
+
+**Kendala:** Saat menjalankan fitur autentikasi, sistem tidak dapat menemukan tabel `users`.
+
+**Solusi:** Membuat tabel `users` melalui phpMyAdmin dengan kolom id, nama, email, password_hash, dan role.
+
+### 2. Role Pengguna Masih User
+
+**Kendala:** Akun yang digunakan belum memiliki hak akses admin sehingga halaman admin tidak dapat dibuka.
+
+**Solusi:** Mengubah role akun pengujian melalui phpMyAdmin menjadi `admin` untuk melakukan pengujian hak akses.
+
+### 3. Peringatan Saat Sidebar Dibuka Tanpa Login
+
+**Kendala:** Sidebar mencoba membaca informasi role ketika belum ada pengguna yang login.
+
+**Solusi:** Memeriksa status login terlebih dahulu menggunakan `Auth::check()` sebelum mengambil data pengguna dan menampilkan menu berdasarkan role.
+
+### 4. Akses Halaman Tanpa Login
+
+**Kendala:** Halaman tertentu harus dibatasi agar tidak dapat dibuka langsung melalui URL oleh pengguna yang belum login.
+
+**Solusi:** Menambahkan pemeriksaan `Auth::requireLogin()` pada route yang dilindungi.
+
+## 12. Kesimpulan
+
+Melalui Praktikum 10, aplikasi berhasil dikembangkan menggunakan konsep OOP, class library, modularisasi, koneksi database, CRUD, dan sistem routing.
+
+Selanjutnya, melalui Praktikum 11, aplikasi dikembangkan dengan fitur autentikasi dan manajemen session. Pengguna dapat melakukan registrasi, login, logout, melihat dashboard dan profil, serta memperoleh hak akses sesuai role masing-masing.
+
+Penggabungan kedua praktikum menghasilkan aplikasi PHP yang lebih terstruktur, memiliki pengelolaan data, serta menerapkan pembatasan akses dan keamanan akun pengguna.
+
+## 13. Cara Menjalankan Project
+
+1. Pastikan XAMPP sudah terpasang.
+2. Aktifkan Apache dan MySQL.
+3. Letakkan folder `Lab10_php_oop` di dalam direktori `htdocs`.
+4. Buka phpMyAdmin.
+5. Buat atau gunakan database `latihan1`.
+6. Pastikan tabel-tabel yang dibutuhkan sudah tersedia, termasuk tabel `users`.
+7. Sesuaikan konfigurasi database pada `config.php`.
+8. Buka browser dan akses:
+
+`http://localhost/lab10_php_oop/`
+
+9. Lakukan registrasi jika belum memiliki akun.
+10. Login untuk menggunakan fitur aplikasi.
+
+## 14. dokumentasi
+
+![strukturfolder1](image.png)
+
+![databaselatihan01](image-1.png)
+
+![paswordhash](image-2.png)
+
+![register](image-3.png)
+
+![login](image-4.png)
+
+![dashboard](image-5.png)
+
+![profil](image-6.png)
+
+![halamanadmin](image-7.png)
+
+![roleadmin](image-8.png)
+
+![masihdilogin](image-9.png)
