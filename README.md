@@ -493,3 +493,144 @@ praktikum 11
 ![alt text](assets/ss11/image-8.png)
 
 ![alt text](assets/ss11/image-9.png)
+
+## 15. Implementasi Praktikum 12 — Integrasi API REST, JSON, Fetch, dan AJAX
+
+### A. Tujuan Praktikum
+
+Praktikum 12 mengembangkan project Praktikum 10 dan 11 dengan menambahkan API berbasis PHP yang mengirim dan menerima data dalam format JSON. API diintegrasikan ke halaman aplikasi menggunakan JavaScript Fetch API sehingga data artikel dapat ditampilkan dan ditambahkan tanpa memuat ulang halaman.
+
+### B. Struktur File Tambahan
+
+File dan folder yang ditambahkan untuk Praktikum 12:
+
+```text
+Lab10_php_oop/
+│
+├── api/
+│   └── artikel.php
+│
+├── assets/
+│   └── js/
+│       └── artikel-api.js
+│
+└── module/
+    └── artikel/
+        └── api-demo.php
+```
+
+Keterangan:
+- `api/artikel.php`: endpoint API untuk mengambil, menambahkan, memperbarui, dan menghapus artikel.
+- `assets/js/artikel-api.js`: JavaScript yang menggunakan Fetch API untuk berkomunikasi dengan endpoint.
+- `module/artikel/api-demo.php`: halaman untuk menampilkan daftar artikel dari API dan menyediakan form penambahan artikel.
+
+### C. Endpoint API
+
+Endpoint utama yang digunakan:
+
+`http://localhost/lab10_php_oop/api/artikel.php`
+
+Endpoint tersebut mendukung beberapa HTTP method:
+
+| Method | Fungsi | Format Data |
+|---|---|---|
+| GET | Mengambil daftar artikel | Response JSON |
+| POST | Menambahkan artikel | Request body JSON |
+| PUT | Memperbarui artikel berdasarkan ID | Request body JSON dan parameter `id` |
+| DELETE | Menghapus artikel berdasarkan ID | Parameter `id` |
+| PATCH | Tidak didukung dalam implementasi ini | Menghasilkan status 405 |
+
+Untuk operasi PUT dan DELETE, ID artikel dikirim melalui query string, misalnya:
+
+`/lab10_php_oop/api/artikel.php?id=1`
+
+### D. Integrasi Fetch API
+
+File `assets/js/artikel-api.js` menggunakan `fetch()` untuk mengirim request ke endpoint API dan membaca response JSON.
+
+Pada proses GET, JavaScript:
+1. Menampilkan pesan loading.
+2. Mengirim request GET ke endpoint.
+3. Memeriksa status response.
+4. Membaca data menggunakan `response.json()`.
+5. Menampilkan daftar artikel ke halaman.
+6. Menampilkan pesan jika data kosong atau terjadi kesalahan.
+
+Pada proses POST, JavaScript:
+1. Mengambil nilai dari form artikel.
+2. Menghentikan submit form biasa menggunakan `event.preventDefault()`.
+3. Mengirim data sebagai JSON menggunakan `JSON.stringify()`.
+4. Membaca response dari API.
+5. Menampilkan pesan hasil proses.
+6. Mengosongkan form dan memuat ulang daftar artikel melalui Fetch tanpa me-refresh halaman.
+
+### E. Validasi dan Keamanan API
+
+Endpoint API menerapkan beberapa pemeriksaan, yaitu:
+- Memeriksa session login untuk operasi penulisan data.
+- Memvalidasi field yang wajib diisi.
+- Memeriksa nilai kategori dan status artikel.
+- Memeriksa ID serta keberadaan artikel sebelum proses pembaruan atau penghapusan.
+- Menggunakan method database yang tersedia pada class `Database`.
+- Mengembalikan response dalam format JSON dengan HTTP status yang sesuai.
+- Tidak mengizinkan method yang tidak didukung.
+
+Catatan: Praktikum ini menggunakan autentikasi berbasis session. Perlindungan CSRF untuk endpoint yang menggunakan cookie session tetap perlu dipertimbangkan apabila aplikasi dikembangkan lebih lanjut atau digunakan pada lingkungan publik.
+
+### F. Daftar Pengujian API
+
+| No. | Pengujian | Hasil yang Diharapkan | Hasil Pengujian |
+|---|---|---|---|
+| 1 | GET daftar artikel | HTTP 200 dan data JSON | Berhasil |
+| 2 | POST artikel valid | HTTP 201 dan artikel tersimpan | Berhasil |
+| 3 | POST dengan field wajib kosong | HTTP 400 dan pesan validasi | Berhasil |
+| 4 | POST tanpa login | HTTP 401 | Berhasil |
+| 5 | PUT artikel dengan ID yang valid | HTTP 200 dan data diperbarui | Berhasil |
+| 6 | DELETE artikel dengan ID yang valid | HTTP 200 dan data dihapus | Berhasil |
+| 7 | PATCH sebagai method yang tidak didukung | HTTP 405 | Berhasil |
+| 8 | Menampilkan teks yang berisi tag HTML/script | Ditampilkan sebagai teks, tidak dieksekusi | Berhasil |
+
+Pengujian HTML dilakukan dengan memasukkan teks `<script>alert('Test')</script>` sebagai judul artikel. Hasilnya, tag tersebut tampil sebagai teks biasa pada halaman dan tidak menjalankan pop-up JavaScript.
+
+### G. Cara Mengakses Halaman Demo API
+
+Setelah Apache dan MySQL aktif serta project dapat dijalankan, buka:
+
+`http://localhost/lab10_php_oop/artikel/api-demo`
+
+Halaman tersebut menampilkan daftar artikel yang diambil melalui request GET dan form untuk menambahkan artikel melalui request POST.
+
+Endpoint API dapat diuji secara terpisah melalui browser atau alat pengujian HTTP. Untuk memeriksa request, response, dan status HTTP dari Fetch, gunakan Developer Tools browser pada tab Network.
+
+### H. Kesimpulan Praktikum 12
+
+Pada Praktikum 12, project Praktikum 10 dan 11 berhasil dikembangkan dengan menambahkan endpoint API untuk pengelolaan artikel menggunakan format JSON. Fetch API digunakan untuk mengambil dan menambahkan data dari halaman demo tanpa perlu melakukan pemuatan ulang halaman secara manual.
+
+Pengujian menunjukkan bahwa proses GET, POST, PUT, dan DELETE berjalan sesuai fungsinya. Validasi input, pemeriksaan session, dan penggunaan HTTP status code juga diterapkan untuk membantu menjaga keandalan API. Pengujian teks HTML menunjukkan bahwa karakter script ditampilkan sebagai teks dan tidak dieksekusi.
+
+### I. Dokumentasi Praktikum 12
+
+Tambahkan screenshot hasil pengerjaan Praktikum 12 pada bagian ini, misalnya:
+1. ![tampilan](image.png)
+2. Response JSON dari endpoint GET.
+![json](image-1.png)
+3. Tab Network saat request GET dan POST.
+![getpost](image-2.png)
+4. Bukti artikel berhasil ditambahkan dan tersimpan di database.
+![berhasil](image-3.png)
+![payload](image-4.png)
+![phpadmin](image-5.png)
+5. Pengujian input kosong dengan status 400.
+![400](image-6.png)
+6. Pengujian tanpa login dengan status 401.
+![401](image-7.png)
+7. Pengujian PUT, POST dan DELETE.
+![put](image-9.png)
+![delete](image-10.png)
+![post](image-12.png)
+8. Pengujian method PATCH dengan status 405.
+![405](image-8.png)
+9. Pengujian teks HTML/script yang tidak dieksekusi.
+![script](image-13.png)
+10. Pengujian tanpa login
+![tanpalogin](image-11.png)
