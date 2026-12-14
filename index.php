@@ -19,7 +19,7 @@ $page = $segments[1] ?? 'index';
 
 // Daftar route yang diizinkan
 $routes = [
-    'artikel' => ['index', 'tambah', 'ubah', 'hapus'],
+    'artikel' => ['index', 'tambah', 'ubah', 'hapus', 'api-demo'],
     'produk' => ['index', 'tambah', 'ubah', 'hapus'],
     'kategori' => ['index', 'tambah', 'ubah', 'hapus'],
     'barang' => ['index', 'tambah', 'ubah', 'hapus'],
